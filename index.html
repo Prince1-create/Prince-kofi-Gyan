@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+
+  <title>A-Frame Solar System</title>
+
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+</head>
+
+
+
+<body>
+
+<a-scene>
+
+  <a-assets>
+  <img id="sunTex" src="images/2k_sun.jpg">
+  <img id="nebula" src="images/2k_stars_milky_way.jpg">
+  <img id="starfield" src="images/2k_stars.jpg">
+  <img id="starsMilkyWay" src="images/2k_stars_milky_way.jpg">
+  <img id="mercuryTex" src="images/2k_mercury.jpg">
+  <img id="venusTex" src="images/2k_venus_surface.jpg">
+  <img id="venusAtm" src="images/2k_venus_atmosphere.jpg">
+  <img id="earthTex" src="images/2k_earth_daymap.jpg">
+  <img id="moonTex" src="images/2k_moon.jpg">
+  <img id="marsTex" src="images/2k_mars.jpg">
+  <img id="jupiterTex" src="images/2k_jupiter.jpg">
+  <img id="saturnTex" src="images/2k_saturn.jpg">
+  <img id="saturnRingTex" src="images/2k_saturn_ring_alpha.png">
+  <img id="uranusTex" src="images/2k_uranus.jpg">
+  <img id="neptuneTex" src="images/2k_neptune.jpg">
+  </a-assets>
+
+
+
+  <a-sky src="#earthTex"></a-sky>
+
+  <a-sphere radius="80" position="0 2 0" material="src: #nebula; side: back; opacity: 0.45"></a-sphere>
+
+
+
+  <!-- Camera -->
+
+  <a-entity position="0 4 12">
+
+    <a-camera></a-camera>
+
+  </a-entity>
+
+
+
+  <!-- Sun -->
+
+  <a-sphere
+
+    id="sun"
+
+    position="0 2 0"
+
+    radius="1"
+
+    material="src: #sunTex; emissive: #ffcc33; roughness: 1"
+
+    light="type: point; intensity: 3; distance: 120; color: #ffcc33">
+
+  </a-sphere>
+
+  <!-- soft glow around sun -->
+
+  <a-sphere position="0 2 0" radius="1.6" material="color: #ffdd88; side: back; opacity: 0.18"></a-sphere>
+
+
+
+  <a-text value="Sun" position="0 3.3 0" align="center" color="yellow"></a-text>
+
+
+
+  <!-- ===== MERCURY ===== -->
+
+  <!-- Orbit Path -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="1.9" radius-outer="2"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <!-- Orbiting Planet -->
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 4000; loop: true; easing: linear">
+
+    <a-sphere position="2 0 0" radius="0.15" material="src: #mercuryTex"></a-sphere>
+
+    <a-text value="Mercury" position="2 0.4 0" align="center" color="gray" scale="0.8 0.8 0.8"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== VENUS ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="2.9" radius-outer="3"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 7000; loop: true; easing: linear">
+
+    <a-sphere position="3 0 0" radius="0.25" material="src: #venusTex"></a-sphere>
+
+    <a-text value="Venus" position="3 0.5 0" align="center" color="orange"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== EARTH ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="3.9" radius-outer="4"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 10000; loop: true; easing: linear">
+
+    <a-sphere position="4 0 0" radius="0.28" material="src: #earthTex"></a-sphere>
+
+    <a-text value="Earth" position="4 0.5 0" align="center" color="blue"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== MARS ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="4.9" radius-outer="5"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 14000; loop: true; easing: linear">
+
+    <a-sphere position="5 0 0" radius="0.22" material="src: #marsTex"></a-sphere>
+
+    <a-text value="Mars" position="5 0.5 0" align="center" color="red"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== JUPITER ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="6.9" radius-outer="7"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 20000; loop: true; easing: linear">
+
+    <a-sphere position="7 0 0" radius="0.6" material="src: #jupiterTex"></a-sphere>
+
+    <a-text value="Jupiter" position="7 0.8 0" align="center" color="brown"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== SATURN ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="8.9" radius-outer="9"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 26000; loop: true; easing: linear">
+
+    <a-sphere position="9 0 0" radius="0.5" material="src: #saturnTex"></a-sphere>
+
+    <a-ring position="9 0 0" rotation="90 0 0" radius-inner="0.6" radius-outer="1.2" material="src: #saturnRingTex" opacity="0.8"></a-ring>
+
+    <a-text value="Saturn" position="9 0.8 0" align="center" color="#d2b48c"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== URANUS ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="10.9" radius-outer="11"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 32000; loop: true; easing: linear">
+
+    <a-sphere position="11 0 0" radius="0.33" material="src: #uranusTex"></a-sphere>
+
+    <a-text value="Uranus" position="11 0.6 0" align="center" color="#aaf0ff"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- ===== NEPTUNE ===== -->
+
+  <a-ring position="0 2 0" rotation="-90 0 0"
+
+          radius-inner="12.9" radius-outer="13"
+
+          color="white" opacity="0.3"></a-ring>
+
+
+
+  <a-entity position="0 2 0"
+
+    animation="property: rotation; to: 0 360 0; dur: 38000; loop: true; easing: linear">
+
+    <a-sphere position="13 0 0" radius="0.33" material="src: #neptuneTex"></a-sphere>
+
+    <a-text value="Neptune" position="13 0.6 0" align="center" color="#4169e1"></a-text>
+
+  </a-entity>
+
+
+
+  <!-- Ambient light -->
+
+  <a-light type="ambient" intensity="0.3"></a-light>
+
+
+
+</a-scene>
+
+</body>
+
+</html>
